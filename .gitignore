@@ -1,0 +1,61 @@
+# === Java / Maven 构建产物 ===
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+.idea/
+.vscode/
+
+# === Node.js ===
+node_modules/
+npm-debug.log*
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# === 操作系统文件 ===
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+~$*
+
+# === 日志 ===
+*.log
+
+# === 压缩包 ===
+*.zip
+*.tar.gz
+
+# === Office 文档（项目设计说明/作业要求等，含个人信息） ===
+*.doc
+*.docx
+
+# === 自动生成的 Spring README/HELP（保留根目录 README.md） ===
+**/HELP.md
+
+# === 测试报告产物 ===
+**/test-reports/
+**/allure-results/
+**/allure-report/
+
+# === 环境变量文件 ===
+.env
+.env.local
+.env.production
+
+# === 用户上传文件 ===
+**/uploads/avatars/
+
+# === target 编译拷贝的配置文件（源文件保留） ===
+**/target/classes/*.yml
+**/target/classes/*.yaml
+**/target/classes/*.properties
