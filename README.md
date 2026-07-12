@@ -141,8 +141,8 @@ cd demo1/backend/zuul && mvn spring-boot:run
 
 | 服务 | 内网穿透地址 | 说明 |
 |:----|:------------|:-----|
-| Zuul 网关 | `https://vbrt5eemmz6k.ngrok.xiaomiqiu123.top` | 统一入口 |
-| 文创服务 | `https://v1jbfh4ozgcw.ngrok.xiaomiqiu123.top` | 直连（静态资源） |
+| Zuul 网关 | `https://xx.top` | 统一入口 |
+| 文创服务 | `https://xx.top` | 直连（静态资源） |
 
 ---
 
