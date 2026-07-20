@@ -57,6 +57,14 @@
             <version>${langchain4j.version}</version>
         </dependency>
 
+        <!-- LangChain4j Embedding 模型 (bge-small-zh, 约 50MB + ONNX Runtime) -->
+        <!-- ⚠️ 需验证 1.0.0-beta1 下是否可解析，失败则切换 dashscope API 方案 -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-embeddings-bge-small-zh</artifactId>
+            <version>${langchain4j.version}</version>
+        </dependency>
+
         <!-- Lombok -->
         <dependency>
             <groupId>org.projectlombok</groupId>
