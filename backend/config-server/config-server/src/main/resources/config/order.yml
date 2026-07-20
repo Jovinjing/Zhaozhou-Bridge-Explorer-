@@ -1,0 +1,50 @@
+server:
+    port: 7002
+spring:
+    application:
+        name: order
+
+    datasource:
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        url: jdbc:mysql://localhost:3306/zhaozhou_cultural?useUnicode=true&characterEncoding=utf8&allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=Asia/Shanghai
+        username: root
+        password: 123456
+
+    jpa:
+        hibernate:
+            ddl-auto: update
+        properties:
+            hibernate:
+                dialect: org.hibernate.dialect.MySQL8Dialect
+
+eureka:
+    client:
+        service-url:
+            defaultZone: http://hzdl:hzdl@localhost:7000/eureka/
+
+# 修改默认的负载均衡策略
+goods:
+    ribbon:
+        NFLoadBalancerRuleClassName: com.netflix.loadbalancer.RandomRule #随机策略
+cultural-service:
+    ribbon:
+        NFLoadBalancerRuleClassName: com.netflix.loadbalancer.RandomRule #随机策略
+# 开启fegin的熔断功能
+feign:
+    hystrix:
+        enabled: true
+# ribbon的其他配置
+ribbon:
+    # 饥饿加载，对上下文信息进行预加载
+    eager-load:
+        enabled: true
+        clients: goods, cultural-service
+    #常用配置
+    ConnectTimeout: 30000 #连接超时时间
+    ReadTimeout: 30000  #读取超时时间
+    MaxTotalConnections: 500 #最大连接数
+    #重试机制配置
+    MaxAutoRetries: 1  #对当前服务实例的重试次数
+    MaxAutoRetriesNextServer: 1 #切换服务实例的重试次数（不包括第一个服务）
+    OkToRetryOnAllOperations: true # 是否对连接超时、读超时、写超时都进行重试
+    retryableStatusCodes: 500,404,502  #对HTTP响应码进行重试

@@ -1,0 +1,53 @@
+# ========================================
+# 赵州桥AI讲解后端 - 应用配置
+# ========================================
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-guide-backend
+
+# Eureka 注册中心配置
+eureka:
+  client:
+    service-url:
+      defaultZone: http://hzdl:hzdl@localhost:7000/eureka/
+
+# ========================================
+# LangChain4j AI 模型配置
+# ========================================
+# 支持 OpenAI、DeepSeek、通义千问等兼容 OpenAI 接口的模型
+# 使用国产模型示例（DeepSeek）：
+#   base-url: https://api.deepseek.com
+#   api-key: your-deepseek-api-key
+#   model-name: deepseek-chat
+#
+# 使用通义千问示例：
+#   base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+#   api-key: your-qwen-api-key
+#   model-name: qwen-plus
+#
+# 使用 OpenAI 示例：
+#   base-url: https://api.openai.com/v1
+#   api-key: your-openai-api-key
+#   model-name: gpt-4o-mini
+# ========================================
+
+ai:
+  model:
+    base-url: https://api.deepseek.com
+    api-key: ${DEEP_SEEK_API_KEY}
+    model-name: deepseek-chat
+    temperature: 0.7
+    max-tokens: 1024
+    timeout: 60
+
+# ========================================
+# 跨域配置（允许微信小程序访问）
+# ========================================
+cors:
+  allowed-origins: "*"
+  allowed-methods: GET,POST,OPTIONS
+  allowed-headers: "*"

@@ -1,0 +1,19 @@
+server:
+  port: 7030
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: classpath:/config
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://hzdl:hzdl@localhost:7000/eureka/
+    register-with-eureka: true
+    fetch-registry: true

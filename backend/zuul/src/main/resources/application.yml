@@ -1,0 +1,64 @@
+server:
+  port: 8000
+spring:
+  application:
+    name: zuul
+eureka:
+  client:
+    service-url:
+      defaultZone: http://hzdl:hzdl@localhost:7000/eureka/
+
+# 网关配置
+zuul:
+  # 路由配置
+  routes:
+    ai:
+      path: /ai/**
+      serviceId: ai-guide-backend
+    goods:
+      path: /goods-service/**
+      serviceId: goods
+    order:
+      path: /order-service/**
+      serviceId: order
+    user-avatars:
+      path: /user-service/avatars/**
+      serviceId: user-service
+      strip-prefix: false
+    user-service:
+      path: /user-service/**
+      serviceId: user-service
+    cultural-service:
+      path: /cultural-service/**
+      serviceId: cultural-service
+    cultural-assets:
+      path: /assets/**
+      serviceId: cultural-service
+      strip-prefix: false
+
+# 限流策略
+  ratelimit:
+    # 开启限流
+    enabled: true
+    # 路由限流
+    policies:
+      goods:
+        limit: 10 # 每个刷新窗口的限制数量
+        refresh-interval: 60 # 刷新窗口期，单位：s
+
+# Hystrix 熔断器配置（Zuul 转发超时默认仅 1000ms，此处加大）
+hystrix:
+  command:
+    default:
+      execution:
+        isolation:
+          thread:
+            timeoutInMilliseconds: 10000 # 10 秒
+
+# Ribbon 负载均衡配置:(ConnectTimeout + ReadTimeout) × (总尝试次数) < 10000
+ribbon:
+  ConnectTimeout: 5000
+  ReadTimeout: 10000
+  MaxAutoRetries: 1
+  MaxAutoRetriesNextServer: 1
+  OkToRetryOnAllOperations: true

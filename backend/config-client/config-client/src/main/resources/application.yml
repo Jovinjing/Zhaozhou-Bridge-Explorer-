@@ -1,0 +1,6 @@
+#暴露刷新监控信息, 当本地或者git仓库的配置发生了改变之后，我们需要自己手动调用refresh接口进行刷新配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "bus-refresh"

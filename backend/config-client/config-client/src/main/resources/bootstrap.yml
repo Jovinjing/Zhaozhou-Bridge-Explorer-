@@ -1,0 +1,44 @@
+# bootstrap.yml 当程序引导的时候读取的。它可以用在更早起配置信息的读取。
+# application.yml 程序运行时读取的。
+# bootstrap.yml 加载的优先级是高于application.yml
+server:
+  port: 7031
+# Eureka Client配置
+eureka:
+  client:
+    service-url:
+      defaultZone: http://hzdl:hzdl@localhost:7000/eureka/
+spring:
+  application:
+    name: config-client
+
+  # config-client配置
+  cloud:
+    config:
+      # 配置中心Config Server的地址
+      uri: http://localhost:7030
+      label: master # 去读git分支地址
+      # 读取配置文件的{profile}部分，配置文件格式为application-{profile}，例如config-client-dev.yml
+      profile: dev
+      # 读取配置文件的项目名
+      name: config-client
+      fail-fast: true  # 获取不到远程配置时，立即失败
+      # 失败重试配置
+      retry:
+        initial-interval: 1000 # 重试时间间隔
+        max-interval: 5000 # 最大重试时间间隔
+        max-attempts: 6  # 最大重试次数
+      # 配置集群访问
+      discovery:
+        enabled: true
+        service-id: config-server
+    bus:
+      enabled: true
+      trace:
+        enabled: true
+  # rabbitmq配置
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest

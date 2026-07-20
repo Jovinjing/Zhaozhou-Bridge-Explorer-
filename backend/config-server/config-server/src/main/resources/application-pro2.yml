@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        git:
+          uri: file:///D:/wgp888
+          default-label: master
+          # git远程仓库配置文件所在的路径，这里我们放到仓库跟目录下所有不需要配置
+          search-paths: config
+          # 如果私有仓库地址为https的话需要账号和密码连接
+          #username: wanggaoping88
+          #password: Wgp631209
+          # 连接私有仓库如果地址是SSH的方式，那么需要配置密钥private-key
+    #          private-key: xxxx
+    bus:
+      enabled: true
+      trace: #启用追踪
+        enabled: true
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "bus-refresh"
+# Eureka Client配置
+eureka:
+  client:
+    service-url:
+      defaultZone: http://hzdl:hzdl@localhost:7000/eureka/

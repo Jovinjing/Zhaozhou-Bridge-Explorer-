@@ -1,0 +1,23 @@
+server:
+  port: 7004
+spring:
+  application:
+    name: cultural-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/zhaozhou_cultural?useUnicode=true&characterEncoding=utf8&allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://hzdl:hzdl@localhost:7000/eureka/
+    register-with-eureka: true
+    fetch-registry: true

@@ -1,0 +1,64 @@
+# 注册中心配置
+server:
+  port: 7000
+spring:
+  application:
+    name: eureka-server
+  security:
+    user:
+      name: hzdl
+      password: hzdl
+
+eureka:
+  server:
+    # 关闭自我保护模式
+    enable-self-preservation: false
+  client:
+    # 是否要注册到注册中心
+    register-with-eureka: false
+    # 是否需要从Eureka Server中获取注册信息
+    fetch-registry: false
+    # 注册中心访问地址
+    service-url:
+#      defaultZone: http://localhost:${server.port}/eureka/
+      defaultZone: http://hzdl:hzdl@localhost:${server.port}/eureka/
+
+
+#server:
+#  port: 6001
+#spring:
+#  profiles: server1
+#  application:
+#    name: server1
+#eureka:
+#  client:
+#    register-with-eureka: false
+#    fetch-registry: false
+#    service-url:
+#      defaultZone: http://server2:6002/eureka/,http://server3:6003/eureka/
+#---
+#server:
+#  port: 6002
+#spring:
+#  profiles: server2
+#  application:
+#    name: server2
+#eureka:
+#  client:
+#    register-with-eureka: false
+#    fetch-registry: false
+#    service-url:
+#      defaultZone: http://server1:6001/eureka/,http://server3:6003/eureka/
+#---
+#server:
+#  port: 6003
+#spring:
+#  profiles: server3
+#  application:
+#    name: server3
+#eureka:
+#  client:
+#    register-with-eureka: false
+#    fetch-registry: false
+#    service-url:
+#      defaultZone: http://server1:6001/eureka/,http://server2:6002/eureka/

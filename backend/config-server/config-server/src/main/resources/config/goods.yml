@@ -1,0 +1,33 @@
+server:
+    port: 7001
+spring:
+    application:
+        name: goods
+
+    datasource:
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        url: jdbc:mysql://localhost:3306/zhaozhou_cultural?useUnicode=true&characterEncoding=utf8&allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=Asia/Shanghai
+        username: root
+        password: 123456
+
+    jpa:
+        hibernate:
+            ddl-auto: update
+        properties:
+            hibernate:
+                dialect: org.hibernate.dialect.MySQL8Dialect
+
+eureka:
+    client:
+        service-url:
+            defaultZone: http://hzdl:hzdl@localhost:7000/eureka/
+
+---
+# ========== 专门给 goods2 使用的配置（激活 profile = instance2） ==========
+spring:
+    config:
+        activate:
+            on-profile: instance3   # 注意：Spring Boot 2.4+ 使用这种写法
+
+server:
+    port: 7011                  # 仅覆盖端口，其他配置继承默认块
