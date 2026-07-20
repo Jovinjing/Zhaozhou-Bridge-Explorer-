@@ -14,6 +14,9 @@ eureka:
   client:
     service-url:
       defaultZone: http://hzdl:hzdl@localhost:7000/eureka/
+    # 开发模式下可禁用 Eureka 注册（设置 register-with-eureka: false）
+    register-with-eureka: true
+    fetch-registry: true
 
 # ========================================
 # LangChain4j AI 模型配置
@@ -44,10 +47,19 @@ ai:
     max-tokens: 1024
     timeout: 60
 
+  # Embedding 配置
+  embedding:
+    min-score: 0.5
+
+  # Agent 配置
+  agent:
+    # cultural-service 地址（服务间调用直连，不走 Zuul）
+    cultural-service-url: http://localhost:7004
+
 # ========================================
-# 跨域配置（允许微信小程序访问）
+# 跨域配置（允许微信小程序和 H5 访问）
 # ========================================
 cors:
   allowed-origins: "*"
-  allowed-methods: GET,POST,OPTIONS
+  allowed-methods: GET,POST,OPTIONS,DELETE
   allowed-headers: "*"

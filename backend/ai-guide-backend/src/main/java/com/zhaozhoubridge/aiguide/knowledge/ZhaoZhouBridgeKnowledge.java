@@ -56,7 +56,7 @@ public class ZhaoZhouBridgeKnowledge {
 
     // ==================== 知识条目 ====================
 
-    private static final String GENERAL = """
+    public static final String GENERAL = """
             赵州桥，又名安济桥，位于河北省赵县城南的洨河之上，建于隋代开皇至大业年间（595-605年），
             由著名匠师李春设计建造，距今已有1400多年历史，是世界上现存年代最久远、跨度最大、
             保存最完整的单孔坦弧敞肩石拱桥。
@@ -70,7 +70,7 @@ public class ZhaoZhouBridgeKnowledge {
             与埃及金字塔、巴拿马运河、巴黎埃菲尔铁塔等齐名。
             """;
 
-    private static final String MAIN_ARCH = """
+    public static final String MAIN_ARCH = """
             主拱是赵州桥最核心的结构构件，采用单孔坦弧敞肩式设计。
 
             【基本参数】
@@ -95,7 +95,7 @@ public class ZhaoZhouBridgeKnowledge {
             既减轻了桥身自重，又增加了泄洪能力。
             """;
 
-    private static final String SMALL_ARCH = """
+    public static final String SMALL_ARCH = """
             腹拱（小拱）是赵州桥最具创新性的结构特征，位于主拱两侧，各设两道。
 
             【基本参数】
@@ -117,7 +117,7 @@ public class ZhaoZhouBridgeKnowledge {
             这一设计充分体现了李春对洨河水文特征的深刻理解。
             """;
 
-    private static final String PIER = """
+    public static final String PIER = """
             桥台是赵州桥的承重基础，承载着主拱传递的巨大水平推力和垂直荷载。
 
             【结构特点】
@@ -137,7 +137,7 @@ public class ZhaoZhouBridgeKnowledge {
             在现代桥梁工程中，类似地质条件下的浅基础设计仍然被广泛采用。
             """;
 
-    private static final String RAILING = """
+    public static final String RAILING = """
             栏板是赵州桥两侧的防护构件，同时也是精美的艺术品载体。
 
             【基本参数】
@@ -161,7 +161,7 @@ public class ZhaoZhouBridgeKnowledge {
             并按原貌复制了隋代风格的栏板。
             """;
 
-    private static final String PILLAR = """
+    public static final String PILLAR = """
             望柱是栏板之间的立柱，顶部多有精美雕刻。
 
             【基本参数】
@@ -183,7 +183,7 @@ public class ZhaoZhouBridgeKnowledge {
             也寄托了古人祈求桥梁免遭水患的美好愿望。
             """;
 
-    private static final String ARCH_STONE = """
+    public static final String ARCH_STONE = """
             拱石（券石）是构成拱圈的基本单元，赵州桥的拱石砌筑技术堪称一绝。
 
             【基本参数】
@@ -210,7 +210,7 @@ public class ZhaoZhouBridgeKnowledge {
             充分体现了隋代石工的高超技艺。
             """;
 
-    private static final String IRON_PARTS = """
+    public static final String IRON_PARTS = """
             铁件是赵州桥结构体系中不可或缺的连接构件。
 
             【类型】
@@ -240,7 +240,7 @@ public class ZhaoZhouBridgeKnowledge {
             两者配合使桥梁兼具强度和韧性。
             """;
 
-    private static final String BRIDGE_DECK = """
+    public static final String BRIDGE_DECK = """
             桥面是赵州桥供人车通行的部分。
 
             【基本参数】
@@ -263,7 +263,7 @@ public class ZhaoZhouBridgeKnowledge {
             栏板底部留有排水孔，防止积水侵蚀桥体。
             """;
 
-    private static final String FOUNDATION = """
+    public static final String FOUNDATION = """
             赵州桥的基础设计是桥梁能够存续1400多年的关键因素之一。
 
             【地质条件】
