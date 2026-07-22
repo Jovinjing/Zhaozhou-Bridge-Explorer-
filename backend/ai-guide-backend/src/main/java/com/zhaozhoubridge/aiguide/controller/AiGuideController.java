@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.io.IOException;
-import java.util.Collections;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -37,7 +36,7 @@ public class AiGuideController {
     private final ZhaoZhouBridgeAgent zhaoZhouBridgeAgent;
     private final ObjectMapper objectMapper;
 
-    private final ExecutorService sseExecutor = Executors.newCachedThreadPool();
+    private final ExecutorService sseExecutor = Executors.newFixedThreadPool(8);
 
     /**
      * AI讲解接口（原有，兼容小程序）
@@ -118,7 +117,6 @@ public class AiGuideController {
                     .success(true)
                     .content(answer)
                     .sessionId(sessionId)
-                    .toolCalls(Collections.emptyList())
                     .build();
 
         } catch (Exception e) {

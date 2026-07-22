@@ -2,6 +2,7 @@ package com.zhaozhoubridge.aiguide.tool;
 
 import dev.langchain4j.agent.tool.P;
 import dev.langchain4j.agent.tool.Tool;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -20,16 +21,13 @@ import java.util.stream.Collectors;
  */
 @Slf4j
 @Component
+@RequiredArgsConstructor
 public class QueryProductsTool {
 
     private final RestTemplate restTemplate;
 
     @Value("${ai.agent.cultural-service-url:http://localhost:7004}")
     private String culturalServiceUrl;
-
-    public QueryProductsTool() {
-        this.restTemplate = new RestTemplate();
-    }
 
     @SuppressWarnings("unchecked")
     @Tool("查询赵州桥文创商店的商品列表，根据用户偏好推荐合适的文创产品")
