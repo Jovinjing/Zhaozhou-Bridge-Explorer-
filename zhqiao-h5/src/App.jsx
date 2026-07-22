@@ -1,11 +1,14 @@
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import HomePage from './pages/HomePage.jsx'
 import AiPanoramaPage from './pages/AiPanoramaPage.jsx'
 import StorePage from './pages/StorePage.jsx'
 import ProductDetailPage from './pages/ProductDetailPage.jsx'
+import CheckoutPage from './pages/CheckoutPage.jsx'
 import AuthPage from './pages/AuthPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 import Icon from './components/Icon.jsx'
+import ErrorBoundary from './components/ErrorBoundary.jsx'
+import { checkHealth } from './api/ai.js'
 import './App.css'
 
 export default function App() {
@@ -16,6 +19,19 @@ export default function App() {
   const [profileTab, setProfileTab] = useState('orders')
   const [cart, setCart] = useState([])
   const [viewProduct, setViewProduct] = useState(null)
+  const [checkoutProduct, setCheckoutProduct] = useState(null) // 立即购买商品
+  const [isOffline, setIsOffline] = useState(false)
+
+  // 每 60 秒轮询后端健康状态
+  useEffect(() => {
+    const check = async () => {
+      const ok = await checkHealth();
+      setIsOffline(!ok);
+    };
+    check();
+    const id = setInterval(check, 60_000);
+    return () => clearInterval(id);
+  }, []);
 
   const handleLogin = useCallback((userData) => {
     setIsLoggedIn(true);
@@ -53,6 +69,20 @@ export default function App() {
     setViewProduct(product)
     setPage('product')
   }, [])
+
+  const handleBuyNow = useCallback((product) => {
+    setCheckoutProduct(product)
+    setPage('checkout')
+  }, [])
+
+  const handleCheckoutSuccess = useCallback((orderedItems) => {
+    // 下单成功：清理购物车中的已购商品
+    if (!checkoutProduct) {
+      setCart(prev => prev.filter(i => !orderedItems.some(o => o.id === i.product.id)))
+    }
+    setPage('profile')
+    setProfileTab('orders')
+  }, [checkoutProduct])
 
   const cartCount = cart.reduce((s, i) => s + i.qty, 0)
 
@@ -120,12 +150,13 @@ export default function App() {
       case 'home':
         return <HomePage setPage={navigate} />
       case 'ai':
-        return <AiPanoramaPage sessionId={sessionId} />
+        return <AiPanoramaPage sessionId={sessionId} user={user} />
       case 'store':
         return (
           <StorePage
             onAddToCart={handleAddToCart}
             onViewProduct={handleViewProduct}
+            onBuyNow={handleBuyNow}
           />
         )
       case 'product':
@@ -133,7 +164,19 @@ export default function App() {
           <ProductDetailPage
             product={viewProduct}
             onAddToCart={handleAddToCart}
+            onBuyNow={handleBuyNow}
             onBack={() => setPage('store')}
+          />
+        )
+      case 'checkout':
+        return (
+          <CheckoutPage
+            user={user}
+            product={checkoutProduct}
+            cart={checkoutProduct ? null : cart}
+            cartTotal={cart.reduce((s, i) => s + i.product.price * i.qty, 0)}
+            onBack={() => setPage(checkoutProduct ? 'product' : 'store')}
+            onOrderSuccess={handleCheckoutSuccess}
           />
         )
       case 'auth':
@@ -149,6 +192,7 @@ export default function App() {
             removeFromCart={handleRemoveFromCart}
             updateQty={handleUpdateQty}
             setPage={navigate}
+            onGoToCheckout={() => { setCheckoutProduct(null); setPage('checkout') }}
           />
         )
       default:
@@ -157,19 +201,18 @@ export default function App() {
   }
 
   const isFullPage = ['home', 'store', 'product', 'auth', 'profile'].includes(page)
-  const isAiPage = page === 'ai'
 
   return (
     <div className={`app ${isFullPage ? 'app-full' : ''}`}>
-      <Navbar />
-      {isAiPage ? (
-        // AI 页使用独立布局（全景 + 聊天），Navbar 在内层
-        <AiPanoramaPage sessionId={sessionId} />
-      ) : (
-        <main className={`app-main ${isFullPage ? 'app-main-full' : ''}`}>
-          {renderPage()}
-        </main>
+      {isOffline && (
+        <div className="offline-banner">
+          <Icon name="bridge" size={14} /> 后端服务暂不可用——AI 导游无法回答，商店和订单数据可能显示异常
+        </div>
       )}
+      <Navbar />
+      <main className={`app-main ${isFullPage ? 'app-main-full' : ''}`}>
+        <ErrorBoundary>{renderPage()}</ErrorBoundary>
+      </main>
       <Footer />
     </div>
   )

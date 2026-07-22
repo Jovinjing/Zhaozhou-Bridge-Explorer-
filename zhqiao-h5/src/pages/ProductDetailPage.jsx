@@ -4,7 +4,7 @@
 import { useState } from 'react'
 import Icon from '../components/Icon.jsx'
 
-export default function ProductDetailPage({ product, onAddToCart, onBack }) {
+export default function ProductDetailPage({ product, onAddToCart, onBuyNow, onBack }) {
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
 
@@ -50,7 +50,7 @@ export default function ProductDetailPage({ product, onAddToCart, onBack }) {
             <button className="detail-btn-cart" onClick={handleAdd}>
               {added ? <><Icon name="check" size={14} /> 已加入购物车</> : '加入购物车'}
             </button>
-            <button className="detail-btn-buy">立即购买</button>
+            <button className="detail-btn-buy" onClick={() => onBuyNow(product)}>立即购买</button>
           </div>
         </div>
       </div>

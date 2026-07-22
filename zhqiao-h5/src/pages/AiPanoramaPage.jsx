@@ -12,9 +12,8 @@ import PanoramaViewer from '../components/PanoramaViewer.jsx'
 import AiChatPanel from '../components/AiChatPanel.jsx'
 import Icon from '../components/Icon.jsx'
 import config from '../config.js'
-import { COMPONENTS } from '../constants/bridgeData.js'
 
-export default function AiPanoramaPage({ sessionId }) {
+export default function AiPanoramaPage({ sessionId, user }) {
   const [activeComponent, setActiveComponent] = useState(null)
   const [chatComponent, setChatComponent] = useState(null)
   const [chatVisible, setChatVisible] = useState(true)
@@ -84,6 +83,7 @@ export default function AiPanoramaPage({ sessionId }) {
             initialComponent={chatComponent?.name}
             componentKey={chatKey}
             onComponentClick={handleComponentSelect}
+            user={user}
           />
         )}
       </aside>

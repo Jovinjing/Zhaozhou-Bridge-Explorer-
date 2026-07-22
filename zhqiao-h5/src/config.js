@@ -11,10 +11,6 @@ const config = {
   // SSE 超时（毫秒）
   SSE_TIMEOUT: 180_000,
 
-  // 全景图素材（由于没有现成的 360° 照片，使用一张占位图）
-  // TODO: 替换为实际赵州桥 360° 全景照片
-  PANORAMA_IMAGE: '/panoramas/placeholder.jpg',
-
   // 构件名称与元数据
   COMPONENTS: [
     { id: 'main_arch',    name: '主拱',   category: 'structure', desc: '主拱——净跨 37.02 米，1400 年前的世界之最' },

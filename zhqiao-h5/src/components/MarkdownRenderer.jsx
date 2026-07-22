@@ -109,7 +109,7 @@ function parseTableLines(lines) {
   const body = rows.slice(1);
 
   return (
-    <div className="markdown-table-wrapper" key={`table-${Math.random()}`}>
+    <div className="markdown-table-wrapper" key={`table-${lines[0]?.slice(0, 30) || 'unknown'}`}>
       <table className="markdown-table">
         <thead>
           <tr>{headers.map((h, i) => <th key={i}>{parseInline(h, `th${i}`)}</th>)}</tr>

@@ -14,12 +14,11 @@ import MarkdownRenderer from './MarkdownRenderer.jsx';
  * 5. 语音输入（Speech-to-Text）
  * 6. 语音朗读（Text-to-Speech）
  */
-export default function AiChatPanel({ sessionId, initialComponent, componentKey, onComponentClick }) {
+export default function AiChatPanel({ sessionId, initialComponent, componentKey, onComponentClick, user }) {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
-  const [currentToolStatus, setCurrentToolStatus] = useState(null);
-  const [toolResults, setToolResults] = useState([]);
+  const [isThinking, setIsThinking] = useState(false);
   const abortRef = useRef(null);
   const listRef = useRef(null);
   const streamingContentRef = useRef('');
@@ -45,7 +44,7 @@ export default function AiChatPanel({ sessionId, initialComponent, componentKey,
     if (listRef.current) {
       listRef.current.scrollTop = listRef.current.scrollHeight;
     }
-  }, [messages, currentToolStatus]);
+  }, [messages]);
 
   // 组件卸载时中止 SSE + 清理语音资源
   useEffect(() => {
@@ -155,63 +154,45 @@ export default function AiChatPanel({ sessionId, initialComponent, componentKey,
     ttsStoppedRef.current = true;
 
     setIsStreaming(true);
-    setCurrentToolStatus({ status: 'thinking', message: 'AI导游正在思考...' });
+    setIsThinking(true);
     streamingContentRef.current = '';
 
-    // 添加用户消息
-    const userMsg = { role: 'user', content: text, componentName };
+    // 添加用户消息（带稳定 ID，避免用 index 做 key）
+    const userMsg = { id: crypto.randomUUID(), role: 'user', content: text, componentName };
     setMessages(prev => [...prev, userMsg]);
 
-    // 创建 AI 消息占位
-    const aiMsg = { role: 'assistant', content: '', toolCalls: [] };
+    // 创建 AI 消息占位（不包含 toolCalls，该功能已废弃）
+    const aiMsg = { id: crypto.randomUUID(), role: 'assistant', content: '' };
     setMessages(prev => [...prev, aiMsg]);
 
     abortRef.current = createSseConnection(text, componentName, sessionId, {
-      onToolStart: (data) => {
-        setCurrentToolStatus(data);
-      },
-      onToolResult: (data) => {
-        setToolResults(prev => [...prev, data]);
-        setMessages(prev => {
-          const updated = [...prev];
-          const last = updated[updated.length - 1];
-          if (last && last.role === 'assistant') {
-            last.toolCalls = [...(last.toolCalls || []), data];
-          }
-          return updated;
-        });
-        setCurrentToolStatus({ status: 'tool_result', message: `${data.toolName} 查询完成` });
-      },
       onToken: (data) => {
         streamingContentRef.current += data;
-        // ★ 必须在 setMessages 之前捕获 ref 值！
         const content = streamingContentRef.current;
-        setCurrentToolStatus(null);
+        setIsThinking(false);
         setMessages(prev => {
+          const idx = prev.length - 1;
+          if (idx < 0 || prev[idx].role !== 'assistant') return prev;
           const updated = [...prev];
-          const last = updated[updated.length - 1];
-          if (last && last.role === 'assistant') {
-            last.content = content;
-          }
-          return [...updated];
+          updated[idx] = { ...updated[idx], content };
+          return updated;
         });
       },
       onDone: () => {
         setIsStreaming(false);
-        setCurrentToolStatus(null);
+        setIsThinking(false);
         abortRef.current = null;
         streamingContentRef.current = '';
       },
       onError: () => {
         setIsStreaming(false);
-        setCurrentToolStatus({ status: 'error', message: '连接异常，请重试' });
+        setIsThinking(false);
         abortRef.current = null;
         setMessages(prev => {
+          const idx = prev.length - 1;
+          if (idx < 0 || prev[idx].role !== 'assistant' || prev[idx].content) return prev;
           const updated = [...prev];
-          const last = updated[updated.length - 1];
-          if (last && last.role === 'assistant' && !last.content) {
-            last.content = '抱歉，AI导游服务暂时不可用，请稍后重试。';
-          }
+          updated[idx] = { ...updated[idx], content: '抱歉，AI导游服务暂时不可用，请稍后重试。' };
           return updated;
         });
       },
@@ -226,7 +207,7 @@ export default function AiChatPanel({ sessionId, initialComponent, componentKey,
         abortRef.current = null;
       }
       setIsStreaming(false);
-      setCurrentToolStatus(null);
+      setIsThinking(false);
       setTimeout(() => {
         sendQuestion(`请介绍一下赵州桥的【${initialComponent}】部分`, initialComponent);
       }, 50);
@@ -307,18 +288,18 @@ export default function AiChatPanel({ sessionId, initialComponent, componentKey,
         )}
 
         {messages.map((msg, i) => (
-          <div key={i} className={`message ${msg.role}`}>
+          <div key={msg.id} className={`message ${msg.role}`}>
             <div className="message-avatar">
-              {msg.role === 'user' ? <Icon name="userRound" size={16} /> : <Icon name="bridge" size={16} />}
+              {msg.role === 'user'
+                ? (user?.avatarUrl
+                    ? <img src={user.avatarUrl} alt="" className="chat-user-avatar" referrerPolicy="no-referrer" />
+                    : <Icon name="userRound" size={16} />)
+                : <Icon name="bridge" size={16} />}
             </div>
             <div className="message-content">
               {msg.componentName && (
                 <div className="message-context">查看构件：{msg.componentName}</div>
               )}
-              {/* 工具调用结果卡片 */}
-              {msg.toolCalls?.map((tc, j) => (
-                <ToolCallCard key={j} toolCall={tc} />
-              ))}
               {/* 消息文本（Markdown 渲染） */}
               <div className="message-text">
                 {msg.content ? (
@@ -356,13 +337,10 @@ export default function AiChatPanel({ sessionId, initialComponent, componentKey,
           </div>
         ))}
 
-        {/* 工具状态提示 */}
-        {currentToolStatus && (
+        {/* 思考状态提示 */}
+        {isThinking && (
           <div className="tool-status">
-            <span className="tool-status-icon">
-              {currentToolStatus.status === 'thinking' ? '' : <Icon name="wrench" size={14} />}
-            </span>
-            {currentToolStatus.message}
+            <span>AI导游正在思考...</span>
           </div>
         )}
       </div>
@@ -411,37 +389,3 @@ export default function AiChatPanel({ sessionId, initialComponent, componentKey,
   );
 }
 
-/**
- * 工具调用结果卡片子组件
- */
-function ToolCallCard({ toolCall }) {
-  if (!toolCall) return null;
-
-  const { toolName, output } = toolCall;
-  let parsedOutput = output;
-  if (typeof output === 'string') {
-    try { parsedOutput = JSON.parse(output); } catch { /* keep as string */ }
-  }
-
-  const outputStr = typeof parsedOutput === 'string'
-    ? parsedOutput
-    : JSON.stringify(parsedOutput, null, 2);
-
-  return (
-    <div className={`tool-card tool-card-${toolName || 'unknown'}`}>
-      <div className="tool-card-header">
-        <span className="tool-card-icon">
-          {toolName === 'searchKnowledge' ? <Icon name="mapPinSearch" size={14} /> :
-           toolName === 'queryProducts' ? <Icon name="shoppingCart" size={14} /> :
-           toolName === 'planRoute' ? <Icon name="mapPinCheck" size={14} /> : <Icon name="wrench" size={14} />}
-        </span>
-        <span className="tool-card-name">
-          {toolName === 'searchKnowledge' ? '知识检索' :
-           toolName === 'queryProducts' ? '文创推荐' :
-           toolName === 'planRoute' ? '路线规划' : toolName}
-        </span>
-      </div>
-      <pre className="tool-card-output">{outputStr}</pre>
-    </div>
-  );
-}

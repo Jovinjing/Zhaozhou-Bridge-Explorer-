@@ -13,6 +13,9 @@ const PANORAMA_PATH = '/panoramas/panorama.png';
  */
 function PanoramaSphere() {
   const texture = useLoader(THREE.TextureLoader, PANORAMA_PATH);
+  // 等距柱状投影：水平方向重复包裹消除左右接缝，垂直方向夹紧
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
   return (
     <mesh rotation={[0, 0, 0]}>
       <sphereGeometry args={[10, 64, 64]} />

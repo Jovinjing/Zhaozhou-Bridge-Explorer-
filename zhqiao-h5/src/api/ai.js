@@ -14,11 +14,9 @@ const BASE = config.API_BASE;
  * @param {string}  componentName 可选的构件名称
  * @param {string}  sessionId     会话 ID
  * @param {object}  callbacks
- * @param {function} callbacks.onToolStart  - AI 开始思考
- * @param {function} callbacks.onToolResult - 工具调用结果
- * @param {function} callbacks.onToken      - 收到文本片段
- * @param {function} callbacks.onDone       - 流结束
- * @param {function} callbacks.onError      - 出错
+ * @param {function} callbacks.onToken - 收到文本片段
+ * @param {function} callbacks.onDone  - 流结束
+ * @param {function} callbacks.onError - 出错
  * @returns {function} abort — 调用可中断连接
  */
 export function createSseConnection(question, componentName, sessionId, callbacks) {
@@ -32,26 +30,13 @@ export function createSseConnection(question, componentName, sessionId, callback
   let doneReceived = false;
   let aborted = false;
 
-  // 统一资源清理
   function cleanup() {
     eventSource.close();
   }
 
-  eventSource.addEventListener('tool_start', (e) => {
-    if (doneReceived || aborted) return;
-    try {
-      const data = JSON.parse(e.data);
-      callbacks.onToolStart?.(data);
-    } catch { /* ignore parse error */ }
-  });
-
-  eventSource.addEventListener('tool_result', (e) => {
-    if (doneReceived || aborted) return;
-    try {
-      const data = JSON.parse(e.data);
-      callbacks.onToolResult?.(data);
-    } catch { /* ignore parse error */ }
-  });
+  // 注意：后端 SSE /explain/stream 仍发送 tool_start 事件（仅用于占位，
+  // 让用户看到"AI导游正在思考..."），但前端不再区分 tool_start/tool_result，
+  // 统一使用 isThinking 状态控制显示。toolCalls 工具卡片功能已废弃。
 
   eventSource.addEventListener('token', (e) => {
     if (doneReceived || aborted) return;

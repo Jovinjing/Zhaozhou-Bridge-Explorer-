@@ -21,6 +21,11 @@ export default function AuthPage({ onLogin }) {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
+  /** 第三功能或未实现按钮的点击反馈 */
+  const handleNotImplemented = (msg) => {
+    setError(msg || '功能开发中，敬请期待')
+  }
+
   const handleLogin = async (e) => {
     e.preventDefault()
     if (!loginUsername || !loginPwd) return
@@ -126,7 +131,7 @@ export default function AuthPage({ onLogin }) {
                   />
                 </div>
                 <div className="auth-forgot">
-                  <button type="button" className="auth-link-btn">忘记密码 ?</button>
+                  <button type="button" className="auth-link-btn" onClick={() => handleNotImplemented('忘记密码功能开发中，请联系管理员')}>忘记密码 ?</button>
                 </div>
                 <button type="submit" className="auth-submit" disabled={loading}>
                   {loading ? '登录中...' : 'Sign in'}
@@ -138,10 +143,10 @@ export default function AuthPage({ onLogin }) {
               </div>
 
               <div className="auth-social">
-                <button className="auth-social-btn auth-social-qq" title="QQ 登录">
+                <button className="auth-social-btn auth-social-qq" title="QQ 登录" onClick={() => handleNotImplemented('QQ 登录功能开发中')}>
                   <Icon name="qq" size={20} />
                 </button>
-                <button className="auth-social-btn auth-social-wechat" title="微信登录">
+                <button className="auth-social-btn auth-social-wechat" title="微信登录" onClick={() => handleNotImplemented('微信登录功能开发中')}>
                   <Icon name="wechat" size={20} />
                 </button>
               </div>
@@ -189,10 +194,10 @@ export default function AuthPage({ onLogin }) {
               </div>
 
               <div className="auth-social">
-                <button className="auth-social-btn auth-social-qq" title="QQ 快捷注册">
+                <button className="auth-social-btn auth-social-qq" title="QQ 快捷注册" onClick={() => handleNotImplemented('QQ 快捷注册功能开发中')}>
                   <Icon name="qq" size={20} />
                 </button>
-                <button className="auth-social-btn auth-social-wechat" title="微信快捷注册">
+                <button className="auth-social-btn auth-social-wechat" title="微信快捷注册" onClick={() => handleNotImplemented('微信快捷注册功能开发中')}>
                   <Icon name="wechat" size={20} />
                 </button>
               </div>

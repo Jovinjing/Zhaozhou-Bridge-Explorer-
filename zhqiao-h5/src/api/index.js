@@ -112,8 +112,9 @@ export function userDelete(id) {
  * 获取地址列表
  * GET /api/user/address
  */
-export function addressList() {
-  return get('/api/user/address')
+export function addressList(userId) {
+  const params = userId ? `?userId=${userId}` : ''
+  return get(`/api/user/address${params}`)
 }
 
 /**
@@ -252,114 +253,122 @@ export function reservationList(userId) {
 
 /**
  * 订单列表 🚧
- * GET /order/all
+ * GET /api/order/all
  */
 export function orderList() {
-  return get('/order/all')
+  return get('/api/order/all')
 }
 
 /**
  * 订单详情 🚧
- * GET /order/{id}
+ * GET /api/order/{id}
  */
 export function orderGet(id) {
-  return get(`/order/${id}`)
+  return get(`/api/order/${id}`)
 }
 
 /**
  * 按订单号查询 🚧
- * GET /order/no/{orderNo}
+ * GET /api/order/no/{orderNo}
  */
 export function orderGetByNo(orderNo) {
-  return get(`/order/no/${orderNo}`)
+  return get(`/api/order/no/${orderNo}`)
 }
 
 /**
  * 按用户查订单 🚧
- * GET /order/user/{userId}
+ * GET /api/order/user/{userId}
  */
 export function orderListByUser(userId) {
-  return get(`/order/user/${userId}`)
+  return get(`/api/order/user/${userId}`)
 }
 
 /**
  * 创建门票订单 🚧
- * POST /order/create/ticket
+ * POST /api/order/create/ticket
  */
 export function orderCreateTicket(data) {
-  return post('/order/create/ticket', data)
+  return post('/api/order/create/ticket', data)
 }
 
 /**
  * 创建文创订单 🚧
- * POST /order/create/cultural
+ * POST /api/order/create/cultural
  */
 export function orderCreateCultural(data) {
-  return post('/order/create/cultural', data)
+  return post('/api/order/create/cultural', data)
 }
 
 /**
  * 支付 🚧
- * POST /order/pay
+ * POST /api/order/pay
  */
 export function orderPay(orderId, method) {
-  return post('/order/pay', { orderId, method })
+  return post('/api/order/pay', { orderId, method })
 }
 
 /**
  * 取消订单 🚧
- * POST /order/{id}/cancel
+ * POST /api/order/{id}/cancel
  */
 export function orderCancel(id) {
-  return post(`/order/${id}/cancel`)
+  return post(`/api/order/${id}/cancel`)
 }
 
 /**
  * 退款 🚧
- * POST /order/{id}/refund
+ * POST /api/order/{id}/refund
  */
 export function orderRefund(id) {
-  return post(`/order/${id}/refund`)
+  return post(`/api/order/${id}/refund`)
 }
 
 // ─── ===== 商品服务（旧） 🚧 ===== ────────────────────────────────
 
 /**
  * 所有商品
- * GET /goods/all
+ * GET /api/goods/all
  */
 export function goodsAll() {
-  return get('/goods/all')
+  return get('/api/goods/all')
 }
 
 /**
  * 单个商品
- * GET /goods/one?id=xxx
+ * GET /api/goods/one?id=xxx
  */
 export function goodsOne(id) {
-  return get(`/goods/one?id=${id}`)
+  return get(`/api/goods/one?id=${id}`)
 }
 
 /**
  * 门票列表
- * GET /goods/tickets
+ * GET /api/goods/tickets
  */
 export function ticketList() {
-  return get('/goods/tickets')
+  return get('/api/goods/tickets')
 }
 
 /**
  * 门票详情
- * GET /goods/tickets/{id}
+ * GET /api/goods/tickets/{id}
  */
 export function ticketGet(id) {
-  return get(`/goods/tickets/${id}`)
+  return get(`/api/goods/tickets/${id}`)
 }
 
 /**
  * 按类型查门票
- * GET /goods/tickets/type/{type}
+ * GET /api/goods/tickets/type/{type}
  */
 export function ticketListByType(type) {
-  return get(`/goods/tickets/type/${type}`)
+  return get(`/api/goods/tickets/type/${type}`)
+}
+
+/**
+ * 热力图数据（日期范围）
+ * GET /api/goods/tickets/heatmap/range?startDate=xxx&endDate=xxx
+ */
+export function heatmapRange(startDate, endDate) {
+  return get(`/api/goods/tickets/heatmap/range?startDate=${startDate}&endDate=${endDate}`)
 }

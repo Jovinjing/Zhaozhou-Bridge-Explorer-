@@ -1,7 +1,6 @@
 /**
  * 首页 — Hero + 数据条 + 历史/工程介绍 + CTA
  */
-import { AI_CONTENT, COMPONENTS } from '../constants/bridgeData.js'
 
 const IMG_HERO = 'https://images.unsplash.com/photo-1767509925272-56916e86ab9a?w=1600&h=900&fit=crop&auto=format'
 const IMG_REFLECT = 'https://images.unsplash.com/photo-1770101543248-e8dc992f52e6?w=1200&h=800&fit=crop&auto=format'
@@ -24,7 +23,7 @@ export default function HomePage({ setPage }) {
             世界现存最早的大跨度石拱桥<br />承载千年文明，跨越历史长河
           </p>
           <div className="home-hero-actions">
-            <button className="home-btn-primary" onClick={() => setPage('ai')}>
+            <button className="home-btn-primary" onClick={() => document.getElementById('history-section')?.scrollIntoView({ behavior: 'smooth' })}>
               了解历史
             </button>
             <button className="home-btn-secondary" onClick={() => setPage('ai')}>
@@ -56,7 +55,7 @@ export default function HomePage({ setPage }) {
       </section>
 
       {/* 历史介绍 */}
-      <section className="home-info">
+      <section id="history-section" className="home-info">
         <div className="home-info-inner">
           <div className="home-info-text">
             <p className="home-info-tag">History · 历史</p>
