@@ -46,11 +46,18 @@ public class SearchKnowledgeTool {
             return "未找到相关知识，请尝试换个问法";
         }
 
-        // 3. 返回格式化的知识文本
+        // 3. 返回格式化的知识文本（含图片引用）
         return matches.stream()
-                .map(m -> String.format("【%s】\n%s",
-                        m.embedded().metadata().getString("name"),
-                        m.embedded().text()))
+                .map(m -> {
+                    String name = m.embedded().metadata().getString("name");
+                    String text = m.embedded().text();
+                    String imageUrl = m.embedded().metadata().getString("imageUrl");
+                    // 如果有关联图片，在知识文本末尾加上 Markdown 图片标记
+                    if (imageUrl != null && !imageUrl.isEmpty()) {
+                        text += "\n\n![%s](%s)".formatted(name, imageUrl);
+                    }
+                    return String.format("【%s】\n%s", name, text);
+                })
                 .collect(Collectors.joining("\n\n---\n\n"));
     }
 }

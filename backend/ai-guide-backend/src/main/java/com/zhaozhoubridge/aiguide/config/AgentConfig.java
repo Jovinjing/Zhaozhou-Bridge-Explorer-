@@ -4,6 +4,7 @@ import com.zhaozhoubridge.aiguide.service.ZhaoZhouBridgeAgent;
 import com.zhaozhoubridge.aiguide.tool.PlanRouteTool;
 import com.zhaozhoubridge.aiguide.tool.QueryProductsTool;
 import com.zhaozhoubridge.aiguide.tool.SearchKnowledgeTool;
+import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.model.chat.ChatLanguageModel;
 import dev.langchain4j.service.AiServices;
 import org.springframework.context.annotation.Bean;
@@ -26,6 +27,7 @@ public class AgentConfig {
 
         return AiServices.builder(ZhaoZhouBridgeAgent.class)
                 .chatLanguageModel(chatLanguageModel)
+                .chatMemoryProvider(memoryId -> MessageWindowChatMemory.withMaxMessages(10))
                 .tools(searchTool, queryTool, routeTool)
                 .build();
     }

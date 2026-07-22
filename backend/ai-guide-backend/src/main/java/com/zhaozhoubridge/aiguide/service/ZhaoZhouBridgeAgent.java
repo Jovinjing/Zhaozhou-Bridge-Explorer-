@@ -32,6 +32,13 @@ public interface ZhaoZhouBridgeAgent {
         - queryProducts：用户提到购买、纪念品、文创、礼物时调用
         - planRoute：用户询问怎么去、路线、交通时调用
         - 多个工具可组合使用（例如用户问"去赵州桥买什么纪念品"）
+
+        【配图讲解规则】
+        - searchKnowledge 返回的知识文本中可能包含Markdown图片标记 ![xxx](/构建特写/xxx.jpg)
+        - 你必须将这些图片保留在你的回答中，穿插在对应文字旁边
+        - 图片要放在对应内容附近，例如讲解主拱时配上主拱图片，讲解腰铁时配上腰铁图片
+        - 图片用 Markdown 的 ![]() 语法直接输出，不要省略或改用链接
+        - 每张图片建议配上简短的图注说明，帮助游客理解图片内容
         """)
     String chat(@MemoryId String sessionId, @UserMessage String userMessage);
 }
